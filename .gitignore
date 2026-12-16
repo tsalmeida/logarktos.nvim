@@ -9,5 +9,8 @@ Thumbs.db
 *.swp
 *~
 
-# Personal prompt drafts — local only, not part of the plugin
-/documents/
+# Personal prompt drafts stay local. The prompt template is part of the project.
+/documents/*
+!/documents/prompts/
+/documents/prompts/*
+!/documents/prompts/template.md

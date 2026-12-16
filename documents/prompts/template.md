@@ -30,7 +30,7 @@ Some of the basic ideas:
 
 # After the work
 
-After implementing the requested changes, write a brief report into Autarktos (`L:\Library\Coding\project-ai-prompts_package.sqlite`) on the entry this prompt came from: put it in `longtext_2` (the commit message is fine) and set `datapoint_4` to one of GPT, Grok, Claude, Gemini, Other, according to which model family processed this prompt.
+After implementing the requested changes, write a brief report into Autarktos (`L:\Library\Coding\personal-autarktos_package.sqlite`) on the entry this prompt came from: put it in `longtext_2` (the commit message is fine) and set `datapoint_4` to one of GPT, Grok, Claude, Gemini, Other, according to which model family processed this prompt.
 
 Use the entry `id` from a Dispatcher's note if present. Do not pick up other Pending rows from the database; that remains the Database prompts section, used only for manual one-project prompting. Write with a small `UPDATE`, commit immediately, and stamp `updated_at` (UTC `YYYY-MM-DDTHH:MM:SS.000000Z`).
 

@@ -31,6 +31,8 @@ M.default_keymaps = {
 	-- windows ("here" = current window, "split" = right split)
 	here_empty          = "<leader>he",
 	here_oil            = "<leader>ho",
+	-- Oil listing order for this buffer only (recent / name / type / size).
+	oil_order           = "<leader>co",
 	here_terminal       = "<leader>ht",
 	split_empty         = "<leader>we",
 	split_oil           = "<leader>wo",

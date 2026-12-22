@@ -58,6 +58,7 @@ local function actions()
 		-- windows
 		here_empty          = { "n", "<cmd>enew<CR>", "Empty buffer here" },
 		here_oil            = { "n", open_oil_here, "Oil here" },
+		oil_order           = { "n", function() require("logarktos.oil_sort").toggle() end, "Cycle Oil order (recent / name / type / size)" },
 		-- Explicit interactive shell (Windows: pwsh + Bypass), not bare :terminal
 		-- which follows 'shell' (cmd.exe on Windows after the shell split).
 		here_terminal       = { "n", function() U().open_interactive_terminal() end, "Terminal here" },

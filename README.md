@@ -268,6 +268,15 @@ inserted between them. The Oil window you started in stays put.
   to create a full template in a folder that has no file yet.)
 - **Oil pin:** `logarktos.lua` and `logarktos-config.lua` list first
   (immediately after `../`), via a sort-only column registered at setup.
+- **Oil order:** `<leader>co` (`:LogarktosChangeOrder`, and `:ChangeOrder` when
+  `short_commands` is on) cycles **this** Oil buffer only: recently modified
+  (newest first) → alphabetical (natural) → by type → by size (largest
+  first) → back. Other Oil listings stay recently-modified until cycled
+  themselves. The pin still wins every order. By type groups directories,
+  then extensions A–Z, then names with no extension; names inside a group
+  stay natural. By size uses the byte size Oil's size column sorts on
+  (`stat.size`); equal sizes fall through to the name column. The cycle
+  refuses while that Oil buffer has unsaved edits.
 
 ### Organize
 

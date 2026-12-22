@@ -97,6 +97,9 @@ function M.setup(opts)
 	-- when Oil/Canola is not installed.
 	require("logarktos.oil_pin").setup()
 
+	-- Per-buffer Oil order cycle (space+co). Soft-fails without Oil.
+	require("logarktos.oil_sort").setup()
+
 	install_startup(cfg.startup)
 
 	did_setup = true

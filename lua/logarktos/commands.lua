@@ -81,6 +81,11 @@ local function specs()
 			tabs().auto_name(nil, { dir = dir })
 		end, { desc = "Name current tab from the current directory" } },
 
+		-- Oil listing order (this buffer only)
+		{ "ChangeOrder", "ChangeOrder", function() require("logarktos.oil_sort").toggle() end, {
+			desc = "Cycle this Oil buffer: recently modified, alphabetical, by type, by size",
+		} },
+
 		-- cwd mode
 		{ "Local", nil, function() cwd().local_here() end, { desc = "Pin window cwd to current folder (Local)" } },
 		{ "Root", nil, function() cwd().root_here() end, { desc = "Pin window cwd to project root (Root)" } },

@@ -88,6 +88,7 @@ Prefer setting `dir` in `logarktos-config.lua` (see below) rather than env vars.
 
 1. **User file** — `stdpath("config")/logarktos-config.lua`  
    Machine settings: `start_dir` (Triplicate / “open start folder”),
+   `workmode_ai_app` (the command `command = "default"` stands for),
    `ignore_dirs` (recent-files panel), `bufferfiles`, `ai` (model, max input
    chars, default instruction), and `bookmarks`. **Never put API keys here**
    — set `OPENAI_API_KEY` in the environment or a gitignored `.env`. When the
@@ -134,6 +135,9 @@ Each WorkMode pane has:
   `"."`, `"root"`, empty, or omitted all mean the layout folder.
 - **`command`**: typed into the pane’s interactive shell when `mode` is
   `"terminal"` (e.g. `"grok --yolo"`). Empty = plain shell. Ignored otherwise.
+  `"default"` types whatever `workmode_ai_app` in `logarktos-config.lua` says,
+  so one line changes the AI app of every folder that uses it. It is read each
+  time a layout opens; Neovim does not need a restart.
 - **`focus`**: Oil-entry basename to land on (oil panes only).
 
 **Oil `focus`:** on any Oil pane (`work.center` / `work.right` / `work.left`

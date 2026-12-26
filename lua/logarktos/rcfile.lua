@@ -2,7 +2,7 @@
 --
 -- Two files:
 --   stdpath("config")/logarktos-config.lua — user settings (this machine):
---     start_dir, ignore_dirs, bufferfiles, ai, bookmarks.
+--     start_dir, workmode_ai_app, ignore_dirs, bufferfiles, ai, bookmarks.
 --   <folder>/logarktos.lua — that folder's layout (tabname, organize, work,
 --     textwork), including the Neovim config folder.
 -- API keys stay in the environment or a gitignored `.env`.
@@ -20,9 +20,11 @@ local M = {}
 M.FILENAME = "logarktos.lua"
 M.CONFIG_FILENAME = "logarktos-config.lua"
 M.LEGACY_ENV = "logarktos.env"
+--- Pane `command` that means "use workmode_ai_app from the user file".
+M.DEFAULT_COMMAND = "default"
 
 --- Keys that belong in logarktos-config.lua, not in a folder logarktos.lua.
-local USER_KEYS = { "start_dir", "ignore_dirs", "bufferfiles", "ai", "bookmarks" }
+local USER_KEYS = { "start_dir", "workmode_ai_app", "ignore_dirs", "bufferfiles", "ai", "bookmarks" }
 
 local FOLDER_HEADER = "-- logarktos.lua — project settings for logarktos.nvim"
 local USER_HEADER = "-- logarktos-config.lua — user settings for logarktos.nvim"
@@ -143,6 +145,7 @@ local KEY_COMMENTS = {
 	tabname = 'Name for tabs opened on this folder (e.g. "NVIM-Config"). Empty = automatic.',
 	-- User-file prefs
 	start_dir = "Default folder for Triplicate (space+tr).",
+	workmode_ai_app = 'Command that `command = "default"` stands for in every logarktos.lua. Empty = plain shell.',
 	ignore_dirs = "Folder basenames skipped by the recent-files panel.",
 	bufferfiles = "Autosaved scratch buffers (space+bu).",
 	["bufferfiles.dir"] = "Folder that stores bufferfiles.",
@@ -168,7 +171,7 @@ local KEY_COMMENTS = {
 	-- Pane fields (nested under work / textwork)
 	mode = '"terminal", "oil", or "empty".',
 	path = 'Folder for this pane (relative, absolute, or "root" / "." for the layout folder).',
-	command = "Command typed into the terminal; empty = plain shell. Ignored unless mode is terminal.",
+	command = 'Command typed into the terminal; "default" = workmode_ai_app in logarktos-config.lua; empty = plain shell.',
 	cmd = "Command typed into the terminal; empty = plain shell.",
 	focus = "Oil entry basename to land on; empty = Oil default.",
 }
@@ -213,6 +216,7 @@ local function serialize_value(val, indent, path)
 	local priority = {
 		tabname = 0,
 		start_dir = 1,
+		workmode_ai_app = 1.5,
 		ignore_dirs = 2,
 		bufferfiles = 3,
 		ai = 4,
@@ -738,6 +742,23 @@ local function pane_focus(pane)
 	return focus
 end
 
+--- A pane `command` of "default" stands for `workmode_ai_app` in
+--- logarktos-config.lua. The file is read each time, so a change made by
+--- another program reaches the next layout without restarting Neovim.
+--- Anything else is returned as written. nil = plain shell.
+function M.resolve_command(command)
+	if type(command) ~= "string" then return nil end
+	command = vim.trim(command)
+	if command:lower() == M.DEFAULT_COMMAND then
+		local user = load_table_silent(M.user_path()) or {}
+		command = type(user.workmode_ai_app) == "string" and vim.trim(user.workmode_ai_app) or ""
+		-- "default" pointing at itself is no command.
+		if command:lower() == M.DEFAULT_COMMAND then command = "" end
+	end
+	if command == "" then return nil end
+	return command
+end
+
 --- Resolve a stored pane into absolute paths / command / mode for layouts.
 --- @param fallback_mode string|nil used when `pane.mode` is missing
 local function pane_spec(pane, base, fallback_mode)
@@ -756,10 +777,7 @@ local function pane_spec(pane, base, fallback_mode)
 	local mode = M.normalize_mode(pane.mode) or fallback_mode or "oil"
 	local path = pane.path or pane.cwd
 	local abs = path and M.resolve_path(path, base) or base
-	local command = pane.command or pane.cmd
-	if type(command) == "string" then command = vim.trim(command) end
-	if command == "" then command = nil end
-	if mode ~= "terminal" then command = nil end
+	local command = mode == "terminal" and M.resolve_command(pane.command or pane.cmd) or nil
 	return {
 		mode = mode,
 		cwd = abs or base,
@@ -995,6 +1013,7 @@ end
 
 local USER_DEFAULTS = {
 	start_dir = nil,
+	workmode_ai_app = "",
 	ignore_dirs = { ".git", "node_modules", ".venv", "venv" },
 	bufferfiles = {
 		dir = nil, -- nil → plugin default under stdpath("state")

@@ -2,7 +2,7 @@
 
 We're working on a project called logarktos.nvim
 
-# Introduction
+## Introduction
 
 It's basically a bunch of utilities I created for myself on my Neovim settins, and that I then exported to this plugin. So when I have any new ideas connect to these functionalities, instead of adding them to my Neovim settings directly, I make the changes in here, then I install them to my Neovim with :Lazy, just like I would any one else's plugin.
 
@@ -54,3 +54,7 @@ Do not copy whole emails or whole prompts into it. Do not leave advice that was 
 Write the field with one small `UPDATE` of `longtext_3`, commit immediately, and stamp `updated_at` (UTC, `YYYY-MM-DDTHH:MM:SS.000000Z`). Open a short-lived connection with pooling off. Re-read the row just before changing it. Never rewrite the database file wholesale. TKHN Sync carries the file.
 
 After editing, stamp **Last rewritten** at the top (the date, and the one-line reason).
+
+## Request
+
+*template_focus*
